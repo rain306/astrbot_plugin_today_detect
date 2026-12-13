@@ -8,6 +8,7 @@
 </p>
 <p align="center">
   <a href="https://github.com/rain306/astrbot_plugin_today_detect/releases/latest/download/astrbot_plugin_today_detect.zip">下载安装包</a> ·
+  <a href="#报告预览">报告预览</a> ·
   <a href="#install-ai">复制给大模型安装</a> ·
   <a href="#快速档与专业检测">配置专业检测</a> ·
   <a href="CHANGELOG.md">更新日志</a>
@@ -15,11 +16,29 @@
 
 引用 QQ 消息，或给机器人发一份素材，看看它有几分人机味。也可以认真分析 AI 参与迹象。报告将来源嫌疑、参与程度和风格分别展示，分数没有经过概率校准。
 
-<p align="center">
-  <img src="docs/play.jpg" width="44%" alt="娱乐报告示例">
-  <img src="docs/formal.jpg" width="44%" alt="正经报告示例">
-</p>
-<p align="center">内置样本的两种报告预览</p>
+## 报告预览
+
+娱乐模式按素材切换六种主题，网页与文档共用一套。正经模式统一使用蓝白配色，列出判断依据和局限。以下是插件用内置样本生成的七张报告，点击图片可查看大图。
+
+### 同一段话，两种鉴定方式
+
+> 遇到问题，首先要解决问题。至于怎么解决，还要看具体是什么问题。
+
+| 文字 · 娱乐模式 | 文字 · 正经模式 |
+| :---: | :---: |
+| [![语言系统体检单，展示人机味、趣味指标与鱼评](docs/play.jpg)](docs/play.jpg) | [![文字来源分析报告，展示判断依据和局限](docs/formal.jpg)](docs/formal.jpg) |
+
+### 图片、视频与语音
+
+| 图片 · 可疑区域标注 | 视频 · 抽帧与时间点 | 语音 · 波形 |
+| :---: | :---: | :---: |
+| [![图像成分鉴定书，标出杯子与桌面的间隙](docs/photo.jpg)](docs/photo.jpg) | [![物理法则检测报告，展示小球在三个时间点的位置](docs/video.jpg)](docs/video.jpg) | [![声带检测报告，展示声音波形与点评](docs/voice.jpg)](docs/voice.jpg) |
+
+### 代码、文档与网页
+
+| 代码 · 带行号的片段 | 文档与网页 · 正文节选 |
+| :---: | :---: |
+| [![自主编程能力鉴定，展示递归代码示例](docs/code.jpg)](docs/code.jpg) | [![独立思考能力测评，展示会议记录摘要](docs/document.jpg)](docs/document.jpg) |
 
 ## 快速开始
 
