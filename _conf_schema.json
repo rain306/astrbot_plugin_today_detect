@@ -1,0 +1,530 @@
+{
+  "general": {
+    "type": "object",
+    "description": "鉴定与报告",
+    "items": {
+      "mode": {
+        "type": "string",
+        "description": "默认模式",
+        "default": "娱乐",
+        "hint": "明确要求认真分析、鉴别来源时切换到正经模式。",
+        "options": [
+          "娱乐",
+          "正经"
+        ]
+      },
+      "tier": {
+        "type": "string",
+        "description": "默认档位",
+        "default": "标准",
+        "hint": "快速档需配置专用检测服务。",
+        "options": [
+          "快速",
+          "标准",
+          "深度"
+        ]
+      },
+      "detail": {
+        "type": "bool",
+        "description": "默认详细理由",
+        "default": false,
+        "hint": "图片报告会按依据和点评的长度自动增高。"
+      },
+      "picture": {
+        "type": "bool",
+        "description": "发送图片报告",
+        "default": true,
+        "hint": "缺少中文字体时发送文字。"
+      },
+      "boxes": {
+        "type": "bool",
+        "description": "标注可疑区域",
+        "default": true,
+        "hint": "仅展示模型给出的有效位置，坐标为参考。"
+      },
+      "tools": {
+        "type": "bool",
+        "description": "允许对话模型调用鉴定",
+        "default": true,
+        "hint": "仅在对话中明确请求鉴定时使用。"
+      },
+      "recent_image": {
+        "type": "bool",
+        "description": "自然语言查找近期图片",
+        "default": true,
+        "hint": "说“鉴定一下这张图”时，从当前 QQ 会话最近 50 条消息中查找自己发的图片，支持第几张和倒数第几张。明确引用优先。"
+      },
+      "recent_minutes": {
+        "type": "int",
+        "description": "近期图片查找范围（分钟）",
+        "default": 30,
+        "hint": "从提问时刻向前查找，按发送顺序编号。 默认 30，可设 1–120。"
+      },
+      "allow_web": {
+        "type": "bool",
+        "description": "读取用户明确提交的公开网页",
+        "default": true,
+        "hint": "关闭时也停止平台链接与分享卡片鉴定，直接上传的素材不受影响。"
+      },
+      "auto_mode": {
+        "type": "bool",
+        "description": "根据对话选择鉴定模式",
+        "default": true,
+        "hint": "识别认真分析与娱乐吐槽的意图。明确指定娱乐或正经时优先使用指定模式。"
+      },
+      "excerpt": {
+        "type": "bool",
+        "description": "报告展示原始素材",
+        "default": true,
+        "hint": "关闭后隐藏文字摘录、图片、关键帧和波形。鉴定仍会向所选服务提交素材。"
+      },
+      "cooldown": {
+        "type": "int",
+        "description": "每位用户请求间隔（秒）",
+        "default": 20,
+        "hint": "默认 20，可设 0–3600。"
+      },
+      "parallel": {
+        "type": "int",
+        "description": "同时处理的任务数",
+        "default": 1,
+        "hint": "小内存服务器建议保留 1。 默认 1，可设 1–4。"
+      },
+      "queue": {
+        "type": "int",
+        "description": "最多排队人数",
+        "default": 3,
+        "hint": "排队时只保留请求，不提前下载附件。设为 0 时忙碌就提示稍后再试。 默认 3，可设 0–20。"
+      },
+      "wait": {
+        "type": "int",
+        "description": "排队超时（秒）",
+        "default": 45,
+        "hint": "默认 45，可设 5–180。"
+      },
+      "seconds": {
+        "type": "int",
+        "description": "音频采样上限（秒）",
+        "default": 45,
+        "hint": "从开头采样，送入支持原生音频的模型。 默认 45，可设 5–120。"
+      },
+      "limit": {
+        "type": "int",
+        "description": "单个素材上限（MB）",
+        "default": 16,
+        "hint": "默认 16，可设 1–40。"
+      },
+      "frames": {
+        "type": "int",
+        "description": "标准视频采样帧数",
+        "default": 6,
+        "hint": "深度档加倍，最多 12 帧。 默认 6，可设 3–12。"
+      },
+      "chars": {
+        "type": "int",
+        "description": "长文采样总字数",
+        "default": 6000,
+        "hint": "超出时等距分段，报告标明采样。 默认 6000，可设 400–20000。"
+      },
+      "timeout": {
+        "type": "int",
+        "description": "单次任务超时（秒）",
+        "default": 90,
+        "hint": "默认 90，可设 10–240。"
+      }
+    }
+  },
+  "links": {
+    "type": "object",
+    "description": "链接与多平台解析",
+    "items": {
+      "use_multi_parser": {
+        "type": "bool",
+        "description": "联动多平台内容解析",
+        "default": true,
+        "hint": "按需读取分享链接和 QQ 分享卡片，沿用解析插件的平台、内容与会话权限。普通网页和直链使用内置读取。"
+      },
+      "share_default": {
+        "type": "string",
+        "description": "分享链接默认鉴定对象",
+        "default": "自动",
+        "hint": "指定对象优先。自动优先视频画面，图文动态或文章按内容取配图或正文。综合使用画面或首图与正文。",
+        "options": [
+          "自动",
+          "画面",
+          "音轨",
+          "配图",
+          "封面",
+          "文案",
+          "综合"
+        ]
+      },
+      "share_timeout": {
+        "type": "int",
+        "description": "单次平台解析超时（秒）",
+        "default": 35,
+        "hint": "包括获取素材与抽帧，受单次任务超时限制。 默认 35，可设 5–120。"
+      },
+      "share_prompt": {
+        "type": "text",
+        "description": "分享素材鉴定提示词",
+        "default": "仅评价实际取得的素材。区分分享正文、配图、封面、抽样画面和音轨。不要根据封面或简介推断视频创作方式。综合鉴定时分别说明画面和文字证据，有分歧就保留分歧。作者、平台和页面标签不能证明创作来源。"
+      }
+    }
+  },
+  "group_context": {
+    "type": "object",
+    "description": "群聊上下文",
+    "items": {
+      "context_enabled": {
+        "type": "bool",
+        "description": "引用群聊文字时参考上下文",
+        "default": true,
+        "hint": "仅限 QQ 群引用的文字。标准、深度档会把筛选后的邻近文字发送给鉴定与复核模型。加“仅原文”可单次关闭。"
+      },
+      "context_before": {
+        "type": "int",
+        "description": "向前查看的消息数",
+        "default": 5,
+        "hint": "从被引用的消息向前数，填 0 只看后文。 默认 5，可设 0–20。"
+      },
+      "context_after": {
+        "type": "int",
+        "description": "向后查看的消息数",
+        "default": 3,
+        "hint": "截至鉴定请求发出前，填 0 只看前文。前后都填 0 时不读取。 默认 3，可设 0–20。"
+      },
+      "context_minutes": {
+        "type": "int",
+        "description": "前后各自的时间范围（分钟）",
+        "default": 5,
+        "hint": "按引用消息的时间计算，条数与时间范围取交集。仅从最近 100 条群消息定位。 默认 5，可设 1–60。"
+      },
+      "context_chars": {
+        "type": "int",
+        "description": "上下文总字数",
+        "default": 800,
+        "hint": "不占用送检正文字数，每条最多 240 字，优先保留最近的对话。 默认 800，可设 80–3000。"
+      },
+      "context_scope": {
+        "type": "string",
+        "description": "对话范围",
+        "default": "群内对话",
+        "hint": "仅取文字，去掉账号和昵称字段。只看原作者时不读取其他人的文字作为证据。",
+        "options": [
+          "群内对话",
+          "只看原作者"
+        ]
+      },
+      "context_play": {
+        "type": "text",
+        "description": "娱乐鉴定的群聊语境提示词",
+        "default": "先判断这句在回什么。区分复读、故意模仿客服、反串、玩梗、打断和答非所问。抓一句反差做体检指标，拿腔调开玩笑。会接梗不等于真人，套话也不等于用了 AI。只评价被引用的那句，不评价旁人。"
+      },
+      "context_formal": {
+        "type": "text",
+        "description": "正经鉴定的群聊语境提示词",
+        "default": "只对正文评估生成、润色迹象。邻近发言只用于理解省略、引用、语气、接梗和模仿，检验替代解释。不能用群友的用词、质疑、复读、附和或作者自述提高 AI 嫌疑分。没有独立证据时保留未知。"
+      }
+    }
+  },
+  "models": {
+    "type": "object",
+    "description": "模型与检测服务",
+    "items": {
+      "standard": {
+        "type": "string",
+        "description": "标准鉴定",
+        "default": "",
+        "hint": "留空跟随当前会话主模型。",
+        "_special": "select_provider"
+      },
+      "deep": {
+        "type": "string",
+        "description": "深度鉴定",
+        "default": "",
+        "hint": "留空跟随标准鉴定。",
+        "_special": "select_provider"
+      },
+      "vision": {
+        "type": "string",
+        "description": "图片与视频专用模型",
+        "default": "",
+        "hint": "标准档使用此模型。深度模型声明支持图片时，深度档优先使用深度模型。",
+        "_special": "select_provider"
+      },
+      "audio": {
+        "type": "string",
+        "description": "原生音频模型",
+        "default": "",
+        "hint": "留空跟随当前档位，需支持原声音频。AstrBot 4.30.4 的 Responses 适配器不传入原声。",
+        "_special": "select_provider"
+      },
+      "review": {
+        "type": "string",
+        "description": "深度交叉复核",
+        "default": "",
+        "hint": "支持视觉的复核模型会同时看到图片或视频帧。留空时仅在专业辅助成功后由初评模型复核。",
+        "_special": "select_provider"
+      },
+      "deep_override": {
+        "type": "string",
+        "description": "深度档模型名覆盖（可选）",
+        "default": "",
+        "hint": "仅用于所选 OpenAI Responses 服务，不会修改全局模型。"
+      },
+      "deep_effort": {
+        "type": "string",
+        "description": "深度推理强度",
+        "default": "default",
+        "hint": "仅用于 Responses，按所选模型能力配置。",
+        "options": [
+          "default",
+          "none",
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ]
+      },
+      "review_effort": {
+        "type": "string",
+        "description": "复核推理强度",
+        "default": "medium",
+        "hint": "仅用于 Responses，按所选模型能力配置。",
+        "options": [
+          "default",
+          "none",
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ]
+      },
+      "fast_url": {
+        "type": "string",
+        "description": "专用检测服务地址",
+        "default": "",
+        "hint": "选择自定义服务时使用。仅限管理员信任的本地服务或 HTTPS 地址，接口见说明。"
+      },
+      "fast_ref": {
+        "type": "string",
+        "description": "专用检测服务密钥的环境变量名",
+        "default": "",
+        "hint": "无鉴权可留空。"
+      },
+      "review_fallback": {
+        "type": "bool",
+        "description": "复核不可用时保留初评",
+        "default": true,
+        "hint": "报告会标记复核未完成，不会当作通过复核。"
+      },
+      "minimum": {
+        "type": "int",
+        "description": "正经模式最少文字数",
+        "default": 15,
+        "hint": "少于此字数时直接提示依据不足，跳过评分与点评。 默认 15，可设 1–150。"
+      },
+      "prompts": {
+        "type": "text",
+        "description": "正经鉴定提示词",
+        "default": "仅依据送检内容。先列支持与反对证据，再考虑压缩、剪辑、写作习惯等替代解释。生成嫌疑、参与程度和风格要分开。证据不足时返回未知，不能由某种语气断言作者身份。"
+      },
+      "play": {
+        "type": "text",
+        "description": "娱乐鉴定提示词",
+        "default": "像一本正经的体检单。挑出样本里最有趣的矛盾，自拟 3 到 5 个贴合样本的短指标。语言可以检测转人工难度、有效信息、正确废话，视频可以检测牛顿认可度。最后给短而荒诞的结论，如鉴定为人机、已掌握元音。别把玩笑当作真实来源证据。"
+      },
+      "verify": {
+        "type": "text",
+        "description": "复核提示词",
+        "default": "逐项检查首份报告的证据和推断是否相称。保留有依据的细节，指出不确定性。未直接看到的媒体只按摘要审阅，不新增观察。"
+      }
+    }
+  },
+  "comment": {
+    "type": "object",
+    "description": "人格点评",
+    "items": {
+      "comment_timeout": {
+        "type": "int",
+        "description": "点评超时（秒）",
+        "default": 15,
+        "hint": "超时保留鉴定报告。 默认 15，可设 3–60。"
+      },
+      "label": {
+        "type": "string",
+        "description": "点评名称",
+        "default": "鱼评"
+      },
+      "follow": {
+        "type": "bool",
+        "description": "跟随当前会话人格",
+        "default": true
+      },
+      "separate": {
+        "type": "bool",
+        "description": "单独发送点评",
+        "default": false,
+        "hint": "关闭时直接印在报告内。"
+      },
+      "avoid": {
+        "type": "bool",
+        "description": "同一会话避免重复点评",
+        "default": true
+      },
+      "fun": {
+        "type": "bool",
+        "description": "娱乐点评",
+        "default": true
+      },
+      "fun_model": {
+        "type": "string",
+        "description": "娱乐点评模型",
+        "default": "",
+        "hint": "留空跟随当前主模型。",
+        "_special": "select_provider"
+      },
+      "fun_prompt": {
+        "type": "text",
+        "description": "娱乐点评提示词",
+        "default": "用当前人格即兴说一句有梗的短评，抓住样本细节或 AI 参与和人机味之间的反差，抽象、反讽、出其不意任选其一。吐槽这句话或作品，不给人定性。不解释笑点。参考节奏，别照抄。"
+      },
+      "fun_examples": {
+        "type": "text",
+        "description": "娱乐点评示例",
+        "default": "虽然你说的话不是 AI 生成的，但这并不代表你就是人类了。人话就是，你是人机吗？\n好消息，没用 AI。坏消息，这真是你自己说的。\n这 AI 神了，人里人气的，图灵得站起来看。\n你甚至不愿意把「以下是为您生成的内容」删一下。\n这句话放在任何一个问题下面都成立，包括我问你吃没吃饭。\n样本太少了，你再说两句，我看看能不能确诊。\n左手六根右手四根，合起来倒是没毛病。\n牛顿看完把棺材板从里面焊上了。"
+      },
+      "formal": {
+        "type": "bool",
+        "description": "正经点评",
+        "default": false
+      },
+      "formal_model": {
+        "type": "string",
+        "description": "正经点评模型",
+        "default": "",
+        "hint": "留空跟随当前主模型。",
+        "_special": "select_provider"
+      },
+      "formal_prompt": {
+        "type": "text",
+        "description": "正经点评提示词",
+        "default": "保持当前人格的自然语气，简短说明最有价值的一条证据、局限或核实方法。不要玩梗或嘲讽，不要把推测说成事实。"
+      },
+      "formal_examples": {
+        "type": "text",
+        "description": "正经点评示例",
+        "default": "这几句话有些模板化，但太短了，单凭语气还不好判断。\n边缘也可能是压缩造成的，有原图会更好判断。"
+      }
+    }
+  },
+  "expert": {
+    "type": "object",
+    "description": "专业检测服务",
+    "items": {
+      "quick_text": {
+        "type": "string",
+        "description": "文字、文档与网页检测器",
+        "default": "自定义服务",
+        "hint": "快速档和深度辅助共用。选择云服务后会发送该类采样素材。",
+        "options": [
+          "自定义服务",
+          "腾讯朱雀",
+          "阿里云",
+          "关闭"
+        ]
+      },
+      "quick_image": {
+        "type": "string",
+        "description": "图片检测器",
+        "default": "自定义服务",
+        "hint": "快速档和深度辅助共用。选择云服务后会发送该类采样素材。",
+        "options": [
+          "自定义服务",
+          "阿里云",
+          "关闭"
+        ]
+      },
+      "quick_video": {
+        "type": "string",
+        "description": "视频抽帧检测器",
+        "default": "自定义服务",
+        "hint": "快速档和深度辅助共用。选择云服务后会发送该类采样素材。",
+        "options": [
+          "自定义服务",
+          "阿里云",
+          "关闭"
+        ]
+      },
+      "quick_other": {
+        "type": "string",
+        "description": "代码与语音检测器",
+        "default": "自定义服务",
+        "hint": "快速档和深度辅助共用。选择云服务后会发送该类采样素材。",
+        "options": [
+          "自定义服务",
+          "关闭"
+        ]
+      },
+      "ali_image": {
+        "type": "string",
+        "description": "阿里云图片鉴别版本",
+        "default": "aigcDetector",
+        "hint": "基础版、专业版、旗舰版依次对应列表三项。旗舰版使用北京，其他使用上海。",
+        "options": [
+          "aigcDetector",
+          "aigcDetector_pro",
+          "aigcDetector_ultra"
+        ]
+      },
+      "ali_frames": {
+        "type": "int",
+        "description": "阿里云视频抽检帧数",
+        "default": 1,
+        "hint": "默认只检中间帧。多帧等距选取，逐帧计费。 默认 1，可设 1–6。"
+      },
+      "assist": {
+        "type": "bool",
+        "description": "深度档使用专业检测辅助复核",
+        "default": false,
+        "hint": "使用对应类型的检测器。初评独立进行，专业摘要仅供第二次判断参考。"
+      },
+      "expert_timeout": {
+        "type": "int",
+        "description": "专业检测超时（秒）",
+        "default": 18,
+        "hint": "含上传和所有抽帧请求，同时受总超时限制。 默认 18，可设 3–60。"
+      }
+    }
+  },
+  "credentials": {
+    "type": "object",
+    "description": "专业检测凭据（选填）",
+    "items": {
+      "zhuque_api_key": {
+        "type": "string",
+        "description": "腾讯朱雀 API Key（Makers Models Key）",
+        "default": "",
+        "hint": "留空保留已有凭据。保存并重载后转存到插件数据目录，输入框恢复为空，可在插件视图查看配置状态。环境变量优先。",
+        "secret": true
+      },
+      "aliyun_access_key_id": {
+        "type": "string",
+        "description": "阿里云 AccessKey ID",
+        "default": "",
+        "hint": "更换时请同时填写 ID 和 Secret。留空保留已有凭据。保存并重载后转存到插件数据目录，输入框恢复为空，可在插件视图查看配置状态。环境变量优先。",
+        "secret": true
+      },
+      "aliyun_access_key_secret": {
+        "type": "string",
+        "description": "阿里云 AccessKey Secret",
+        "default": "",
+        "hint": "更换时请同时填写 ID 和 Secret。留空保留已有凭据。保存并重载后转存到插件数据目录，输入框恢复为空，可在插件视图查看配置状态。环境变量优先。",
+        "secret": true
+      }
+    }
+  }
+}

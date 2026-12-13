@@ -1,0 +1,14 @@
+name: astrbot_plugin_today_detect
+display_name: 今日鉴定
+desc: 引用消息或附上素材，鉴定 AI 痕迹和人机味，生成图文报告与人格点评。
+version: "v0.3.4"
+author: rain306
+repo: https://github.com/rain306/astrbot_plugin_today_detect
+category: entertainment
+astrbot_version: ">=4.30.4,<5"
+support_platforms:
+  - aiocqhttp
+views:
+  - name: dashboard
+    target: plugin_page
+    title: 今日鉴定

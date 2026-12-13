@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env*
+*.pem
+*.key
+*.onnx
+*.log
+*.zip
+*.bak
+*_config.json
+professional.json
+data/
+plugin_data/

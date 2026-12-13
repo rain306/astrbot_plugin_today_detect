@@ -1,0 +1,4 @@
+Pillow>=10.3
+aiohttp>=3.10
+pypdf>=5.0
+beautifulsoup4>=4.12
